@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memberships | SHOKTI Kinetic Grid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Outfit"', 'sans-serif'] },
+                    colors: {
+                        shokti: {
+                            red: '#E63946', green: '#2A9D8F', navy: '#1D3557',
+                            blue: '#457B9D', pearl: '#F1FAEE', card: '#FFFFFF',
+                        }
+                    },
+                    boxShadow: { 'bento': '0 10px 30px -10px rgba(29, 53, 87, 0.1)', 'dock': '0 20px 40px -5px rgba(29, 53, 87, 0.2)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F1FAEE; color: #1D3557; overflow-x: hidden; }
+        .bento-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .bento-card:hover { transform: translateY(-5px); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Pricing Toggle */
+        .toggle-knob { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .price-text { transition: opacity 0.3s ease; }
+        
+        /* Accordion */
+        .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .acc-content.open { max-height: 300px; }
+
+        .shokti-input { width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid #E5E7EB; outline: none; transition: 0.3s; }
+        .shokti-input:focus { border-color: #2A9D8F; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-shokti-red selection:text-white pb-32 md:pb-0">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/80 backdrop-blur-xl border border-white/40 shadow-dock rounded-[2rem] z-50 px-2 py-2 flex items-center gap-1 md:gap-2 w-[95%] md:w-auto overflow-x-auto no-scrollbar">
+        <a href="index.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-bolt"></i> <span class="hidden md:inline">Dashboard</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-users"></i> <span class="hidden md:inline">Our Story</span>
+        </a>
+        <a href="classes.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-dumbbell"></i> <span class="hidden md:inline">Workouts</span>
+        </a>
+        <a href="trainers.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-hand-fist"></i> <span class="hidden md:inline">Coaches</span>
+        </a>
+        <a href="schedule.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-regular fa-calendar"></i> <span class="hidden md:inline">Timetable</span>
+        </a>
+        <a href="pricing.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-red text-white rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-tag"></i> <span class="hidden md:inline">Memberships</span>
+        </a>
+        <a href="calculators.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-heart-pulse"></i> <span class="hidden md:inline">Health Hub</span>
+        </a>
+        <a href="contact.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-navy text-white rounded-full font-bold text-sm transition-transform hover:scale-105 shrink-0">
+            <i class="fa-solid fa-location-dot"></i> <span class="hidden md:inline">Locations</span>
+        </a>
+    </nav>
+
+    <header class="pt-12 pb-8 px-6 max-w-[1400px] mx-auto reveal">
+        <div class="border-b-2 border-shokti-navy/10 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <span class="bg-white text-shokti-red text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4 inline-block shadow-sm">Investment in Self</span>
+                <h1 class="text-5xl md:text-7xl font-black text-shokti-navy tracking-tight leading-none mb-2">
+                    Transparent <br><span class="text-shokti-blue">Tariffs.</span>
+                </h1>
+            </div>
+            <p class="text-shokti-blue font-medium text-lg max-w-sm">No hidden admission fees. No complicated contracts. Just pure value for your wellness.</p>
+        </div>
+    </header>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-12 reveal flex justify-center">
+        <div class="bg-white p-2 rounded-full shadow-bento border border-gray-100 flex items-center relative cursor-pointer" onclick="toggleBilling()">
+            <div id="toggle-bg" class="absolute left-2 w-[110px] h-[44px] bg-shokti-navy rounded-full toggle-knob"></div>
+            <span id="label-monthly" class="relative z-10 w-[110px] text-center py-3 font-bold text-sm transition-colors text-white">Monthly</span>
+            <span id="label-annual" class="relative z-10 w-[140px] text-center py-3 font-bold text-sm transition-colors text-shokti-navy">Annually <span class="text-[9px] bg-shokti-green text-white px-2 py-0.5 rounded-full ml-1">-20%</span></span>
+        </div>
+    </section>
+
+    <main class="max-w-[1400px] mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="bento-card bg-white rounded-[3rem] p-10 shadow-bento border border-gray-100 flex flex-col">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Foundation</h3>
+                    <p class="text-shokti-blue font-medium text-sm">Perfect for individuals focused on independent floor training.</p>
+                </div>
+                
+                <div class="mb-10 pb-10 border-b border-gray-100">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold">৳</span>
+                        <span class="text-6xl font-black price-text" data-monthly="6,500" data-annual="62,400">6,500</span>
+                        <span class="text-shokti-blue font-bold text-sm period-text">/mo</span>
+                    </div>
+                </div>
+
+                <ul class="space-y-4 flex-grow mb-12">
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> Open Gym Floor Access</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> Locker & Shower Facilities</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> H13 Purified Air Space</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-gray-300"><i class="fa-solid fa-circle-xmark"></i> Group Classes (Yoga, Zumba)</li>
+                </ul>
+
+                <a href="#enroll" class="w-full py-4 rounded-2xl bg-shokti-navy text-white text-center font-black hover:bg-shokti-blue transition-all shadow-lg">Start Foundation</a>
+            </div>
+
+            <div class="bento-card bg-shokti-navy text-white rounded-[3rem] p-10 shadow-dock transform lg:-translate-y-6 relative overflow-hidden flex flex-col">
+                <div class="absolute top-0 right-0 bg-shokti-red px-6 py-2 font-black text-[10px] uppercase tracking-widest rounded-bl-3xl">Most Popular</div>
+                
+                <div class="mb-8">
+                    <h3 class="text-2xl font-black mb-2">Kinetic Plus</h3>
+                    <p class="text-white/60 font-medium text-sm">The full experience. Unlimited floor access plus all group classes.</p>
+                </div>
+                
+                <div class="mb-10 pb-10 border-b border-white/10">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold">৳</span>
+                        <span class="text-6xl font-black price-text" data-monthly="9,500" data-annual="91,200">9,500</span>
+                        <span class="text-white/40 font-bold text-sm period-text">/mo</span>
+                    </div>
+                </div>
+
+                <ul class="space-y-4 flex-grow mb-12">
+                    <li class="flex items-center gap-3 text-sm font-bold"><i class="fa-solid fa-circle-check text-shokti-green"></i> Everything in Foundation</li>
+                    <li class="flex items-center gap-3 text-sm font-bold"><i class="fa-solid fa-circle-check text-shokti-green"></i> <strong>Unlimited Group Classes</strong></li>
+                    <li class="flex items-center gap-3 text-sm font-bold"><i class="fa-solid fa-circle-check text-shokti-green"></i> Ladies-Only Wing Access</li>
+                    <li class="flex items-center gap-3 text-sm font-bold"><i class="fa-solid fa-circle-check text-shokti-green"></i> Monthly Body Analysis</li>
+                </ul>
+
+                <a href="#enroll" class="w-full py-4 rounded-2xl bg-shokti-red text-white text-center font-black hover:bg-red-700 transition-all shadow-xl">Choose Kinetic</a>
+            </div>
+
+            <div class="bento-card bg-white rounded-[3rem] p-10 shadow-bento border border-gray-100 flex flex-col">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">All-Access Grid</h3>
+                    <p class="text-shokti-blue font-medium text-sm">For the urban traveler. Access every hub in the Dhaka network.</p>
+                </div>
+                
+                <div class="mb-10 pb-10 border-b border-gray-100">
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-2xl font-bold">৳</span>
+                        <span class="text-6xl font-black price-text" data-monthly="13,000" data-annual="124,800">13,000</span>
+                        <span class="text-shokti-blue font-bold text-sm period-text">/mo</span>
+                    </div>
+                </div>
+
+                <ul class="space-y-4 flex-grow mb-12">
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> Everything in Kinetic Plus</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> <strong>Roam All Dhaka Branches</strong></li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> 2 Guest Passes Per Month</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-shokti-navy"><i class="fa-solid fa-circle-check text-shokti-green"></i> Priority Mentor Booking</li>
+                </ul>
+
+                <a href="#enroll" class="w-full py-4 rounded-2xl border-2 border-shokti-navy text-shokti-navy text-center font-black hover:bg-shokti-navy hover:text-white transition-all shadow-md">Select All-Access</a>
+            </div>
+
+        </div>
+    </main>
+
+    <section class="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-2 gap-6 mb-24 reveal">
+        <div class="bento-card bg-shokti-pearl p-10 rounded-[3.5rem] shadow-bento border border-gray-100 relative overflow-hidden">
+            <i class="fa-solid fa-house-chimney-heart text-8xl absolute -right-4 -bottom-4 text-shokti-navy/5"></i>
+            <h3 class="text-3xl font-black text-shokti-navy mb-4">The Family Bond.</h3>
+            <p class="text-shokti-blue font-medium leading-relaxed mb-8">
+                Wellness is generational. We offer significant reductions when households join the grid together. Perfect for parents and adult children to train in a respectful, unified environment.
+            </p>
+            <div class="flex flex-wrap gap-4 mb-8">
+                <div class="bg-white px-4 py-2 rounded-xl border border-gray-200 font-bold text-shokti-navy text-sm">2 Members: 10% Off</div>
+                <div class="bg-white px-4 py-2 rounded-xl border border-gray-200 font-bold text-shokti-red text-sm">3+ Members: 25% Off</div>
+            </div>
+            <a href="#enroll" class="text-shokti-navy font-black border-b-2 border-shokti-navy pb-1 hover:text-shokti-red hover:border-shokti-red transition-all">Inquire for Family Rates</a>
+        </div>
+
+        <div class="bento-card bg-[#EAF4F4] p-10 rounded-[3.5rem] shadow-bento border border-white relative overflow-hidden">
+            <i class="fa-solid fa-building-circle-check text-8xl absolute -right-4 -bottom-4 text-shokti-green/10"></i>
+            <h3 class="text-3xl font-black text-shokti-navy mb-4">Corporate Guilds.</h3>
+            <p class="text-shokti-blue font-medium leading-relaxed mb-8">
+                Reduce team burnout in Dhaka's high-stress sectors. We partner with firms to provide subsidized memberships, lunch-hour flow sessions, and on-site ergonomic workshops.
+            </p>
+            <a href="contact.html" class="bg-shokti-green text-white font-bold px-8 py-4 rounded-2xl hover:bg-teal-700 transition-all inline-block shadow-lg">Partner with Us</a>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-24 reveal">
+        <div class="bento-card bg-shokti-red text-white p-8 md:p-16 rounded-[3.5rem] shadow-dock flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                    <i class="fa-solid fa-pause"></i>
+                </div>
+                <h2 class="text-4xl font-black mb-6 leading-tight">The Pause <br>Protocol.</h2>
+                <p class="text-white/80 font-medium text-lg leading-relaxed">
+                    We respect the spiritual and professional rhythm of life in Bangladesh. Whether you are observing the holy month of Ramadan or traveling for international corporate projects, your membership shouldn't go to waste.
+                </p>
+            </div>
+            <div class="md:w-1/2 bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20">
+                <h4 class="text-xl font-bold mb-4">How it works:</h4>
+                <ul class="space-y-4 font-medium text-white/90">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-check-double text-shokti-green mt-1"></i> <strong>Annual Members:</strong> Freeze your account for up to 45 days per year, free of charge.</li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-check-double text-shokti-green mt-1"></i> <strong>Instant Activation:</strong> Request a pause via the Shokti App with 24-hour notice.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-[1000px] mx-auto px-6 mb-24 reveal">
+        <h2 class="text-3xl font-black text-shokti-navy mb-8 text-center">Frequently Asked</h2>
+        <div class="space-y-4">
+            
+            <div class="bento-card bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+                <button class="acc-btn w-full p-8 flex justify-between items-center text-left" onclick="toggleAcc(0)">
+                    <span class="font-bold text-lg text-shokti-navy">Is there a joining or admission fee?</span>
+                    <i class="fa-solid fa-plus text-shokti-red transition-transform"></i>
+                </button>
+                <div class="acc-content px-8 text-shokti-blue font-medium">
+                    <p class="pb-8 border-t border-gray-50 pt-4 text-sm leading-relaxed">No. We believe in absolute transparency. Unlike most gyms in Dhaka, we do not charge an admission fee. You only pay for your chosen membership cycle. We provide a complimentary body scan and clinical assessment during your first week.</p>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+                <button class="acc-btn w-full p-8 flex justify-between items-center text-left" onclick="toggleAcc(1)">
+                    <span class="font-bold text-lg text-shokti-navy">How do I verify Student or Senior status?</span>
+                    <i class="fa-solid fa-plus text-shokti-red transition-transform"></i>
+                </button>
+                <div class="acc-content px-8 text-shokti-blue font-medium">
+                    <p class="pb-8 border-t border-gray-50 pt-4 text-sm leading-relaxed">For the Student Concession (15% off), please present your valid University ID at the front desk. For the Elder Respect discount (20% off), a National ID or Passport verifying age 55+ is required.</p>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm">
+                <button class="acc-btn w-full p-8 flex justify-between items-center text-left" onclick="toggleAcc(2)">
+                    <span class="font-bold text-lg text-shokti-navy">Can I pay via bKash or Nagad?</span>
+                    <i class="fa-solid fa-plus text-shokti-red transition-transform"></i>
+                </button>
+                <div class="acc-content px-8 text-shokti-blue font-medium">
+                    <p class="pb-8 border-t border-gray-50 pt-4 text-sm leading-relaxed">Yes. We accept bKash, Nagad, and all major local credit/debit cards. You can pay directly at any hub or securely through the Shokti App.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="enroll" class="max-w-[1000px] mx-auto px-6 mb-32 reveal">
+        <div class="bg-shokti-navy p-10 md:p-20 rounded-[4rem] shadow-dock text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+            
+            <h2 class="text-4xl md:text-6xl font-black mb-6 relative z-10">Begin your journey.</h2>
+            <p class="text-white/60 font-medium mb-12 relative z-10">Select your intent below. Our host will call you to finalize the registration and invite you for your first assessment.</p>
+            
+            <form id="enroll-form" class="grid md:grid-cols-2 gap-6 text-left relative z-10">
+                <input type="text" required class="shokti-input bg-white/10 border-white/20 text-white placeholder-white/40 focus:bg-white focus:text-shokti-navy" placeholder="Full Name">
+                <input type="tel" required class="shokti-input bg-white/10 border-white/20 text-white placeholder-white/40 focus:bg-white focus:text-shokti-navy" placeholder="Mobile Number">
+                <div class="md:col-span-2">
+                    <select required class="shokti-input bg-white/10 border-white/20 text-white cursor-pointer focus:bg-white focus:text-shokti-navy">
+                        <option value="" disabled selected class="text-shokti-navy">Select Desired Passage</option>
+                        <option class="text-shokti-navy">Foundation Passage</option>
+                        <option class="text-shokti-navy">Kinetic Plus Passage</option>
+                        <option class="text-shokti-navy">All-Access Grid</option>
+                        <option class="text-shokti-navy">Family Bond Inquiry</option>
+                    </select>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-shokti-green text-white font-black text-xl py-5 rounded-[1.5rem] hover:bg-teal-700 transition-colors shadow-lg mt-4 uppercase tracking-widest">
+                    Submit Intent
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-shokti-navy text-white pt-24 pb-32 md:pb-16 rounded-t-[3rem] mt-10">
+        <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-sm">
+            <div>
+                <div class="flex items-center gap-3 mb-6"><div class="w-8 h-8 bg-shokti-red rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-bolt"></i></div><span class="font-black text-xl tracking-tight uppercase">SHOKTI.</span></div>
+                <p class="text-white/60 leading-relaxed">The Kinetic Grid. Dhaka's premier family and culturally conscious wellness network.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-shokti-green uppercase tracking-widest text-xs">Navigation</h4>
+                <ul class="space-y-4 text-white/70 font-medium">
+                    <li><a href="about.html" class="hover:text-white transition-colors">Our Roots</a></li>
+                    <li><a href="classes.html" class="hover:text-white transition-colors">Syllabus</a></li>
+                    <li><a href="trainers.html" class="hover:text-white transition-colors">Mentors</a></li>
+                    <li><a href="schedule.html" class="hover:text-white transition-colors">Timetable</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-shokti-green uppercase tracking-widest text-xs">Resources</h4>
+                <ul class="space-y-4 text-white/70 font-medium">
+                    <li><a href="calculators.html" class="hover:text-white transition-colors">Health Tools</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition-colors">Locations</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Member Portal</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-shokti-green uppercase tracking-widest text-xs">Connect</h4>
+                <p class="text-white/70 font-medium mb-4">Level 4, Glasshouse, Gulshan 2<br>+880 1700 000 000</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-xl hover:text-shokti-red"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="text-xl hover:text-shokti-red"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-shokti-green p-4 rounded-xl shadow-dock transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-check-circle text-shokti-green text-2xl"></i>
+        <div>
+            <p class="font-bold text-shokti-navy">Passage Requested!</p>
+            <p class="text-xs font-medium text-shokti-blue">A host will call you within 15 mins.</p>
+        </div>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Pricing Toggle Engine --- //
+        let isAnnual = false;
+        function toggleBilling() {
+            isAnnual = !isAnnual;
+            const bg = document.getElementById('toggle-bg');
+            const labelM = document.getElementById('label-monthly');
+            const labelA = document.getElementById('label-annual');
+            const prices = document.querySelectorAll('.price-text');
+            const periods = document.querySelectorAll('.period-text');
+
+            if (isAnnual) {
+                bg.style.transform = 'translateX(110px)';
+                bg.style.width = '140px';
+                labelM.classList.replace('text-white', 'text-shokti-navy');
+                labelA.classList.replace('text-shokti-navy', 'text-white');
+                prices.forEach(p => {
+                    p.style.opacity = '0';
+                    setTimeout(() => { p.innerText = p.getAttribute('data-annual'); p.style.opacity = '1'; }, 200);
+                });
+                periods.forEach(per => per.innerText = '/yr');
+            } else {
+                bg.style.transform = 'translateX(0)';
+                bg.style.width = '110px';
+                labelA.classList.replace('text-white', 'text-shokti-navy');
+                labelM.classList.replace('text-shokti-navy', 'text-white');
+                prices.forEach(p => {
+                    p.style.opacity = '0';
+                    setTimeout(() => { p.innerText = p.getAttribute('data-monthly'); p.style.opacity = '1'; }, 200);
+                });
+                periods.forEach(per => per.innerText = '/mo');
+            }
+        }
+
+        // --- Accordion Engine --- //
+        function toggleAcc(index) {
+            const contents = document.querySelectorAll('.acc-content');
+            const icons = document.querySelectorAll('.acc-btn i');
+            const isOpen = contents[index].classList.contains('open');
+
+            contents.forEach(c => c.classList.remove('open'));
+            icons.forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (!isOpen) {
+                contents[index].classList.add('open');
+                icons[index].style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // --- Enrollment Submit --- //
+        document.getElementById('enroll-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = "PROCESSING...";
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Submit Intent";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

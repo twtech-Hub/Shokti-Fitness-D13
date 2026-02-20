@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable | SHOKTI Kinetic Grid</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Outfit"', 'sans-serif'] },
+                    colors: {
+                        shokti: {
+                            red: '#E63946', green: '#2A9D8F', navy: '#1D3557',
+                            blue: '#457B9D', pearl: '#F1FAEE', card: '#FFFFFF',
+                        }
+                    },
+                    boxShadow: { 'bento': '0 10px 30px -10px rgba(29, 53, 87, 0.1)', 'dock': '0 20px 40px -5px rgba(29, 53, 87, 0.2)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F1FAEE; color: #1D3557; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #457B9D; border-radius: 4px; }
+
+        .bento-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Day Tabs */
+        .day-tab { transition: all 0.3s ease; border-bottom: 3px solid transparent; }
+        .day-tab.active { color: #E63946; border-color: #E63946; transform: scale(1.1); font-weight: 800; }
+
+        /* Branch Switcher */
+        .hub-btn { transition: all 0.3s ease; border: 2px solid transparent; }
+        .hub-btn.active { background-color: #1D3557; color: white; border-color: #1D3557; box-shadow: 0 10px 20px -5px rgba(29, 53, 87, 0.3); }
+
+        /* Row Animation */
+        .ledger-row { animation: cardPop 0.4s ease forwards; opacity: 0; transform: scale(0.95); }
+        @keyframes cardPop { to { opacity: 1; transform: scale(1); } }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .shokti-input { width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid #E5E7EB; outline: none; transition: 0.3s; }
+        .shokti-input:focus { border-color: #2A9D8F; }
+    </style>
+</head>
+<body class="selection:bg-shokti-red selection:text-white pb-32 md:pb-0">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/80 backdrop-blur-xl border border-white/40 shadow-dock rounded-[2rem] z-50 px-2 py-2 flex items-center gap-1 md:gap-2 w-[95%] md:w-auto overflow-x-auto no-scrollbar">
+        <a href="index.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-bolt"></i> <span class="hidden md:inline">Dashboard</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-users"></i> <span class="hidden md:inline">Our Story</span>
+        </a>
+        <a href="classes.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-dumbbell"></i> <span class="hidden md:inline">Workouts</span>
+        </a>
+        <a href="trainers.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-hand-fist"></i> <span class="hidden md:inline">Coaches</span>
+        </a>
+        <a href="schedule.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-red text-white rounded-full font-bold text-sm transition-transform hover:scale-105 shrink-0">
+            <i class="fa-regular fa-calendar"></i> <span class="hidden md:inline">Timetable</span>
+        </a>
+        <a href="pricing.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-tag"></i> <span class="hidden md:inline">Memberships</span>
+        </a>
+        <a href="calculators.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-heart-pulse"></i> <span class="hidden md:inline">Health Hub</span>
+        </a>
+        <a href="contact.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-navy text-white rounded-full font-bold text-sm transition-transform hover:scale-105 shrink-0">
+            <i class="fa-solid fa-location-dot"></i> <span class="hidden md:inline">Locations</span>
+        </a>
+    </nav>
+
+    <header class="pt-12 pb-8 px-6 max-w-[1400px] mx-auto reveal">
+        <div class="border-b-2 border-shokti-navy/10 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <span class="bg-white text-shokti-blue text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4 inline-block shadow-sm">Real-time Grid</span>
+                <h1 class="text-5xl md:text-7xl font-black text-shokti-navy tracking-tight leading-none mb-2">
+                    The Kinetic <br><span class="text-shokti-red">Rhythm.</span>
+                </h1>
+            </div>
+            <p class="text-shokti-blue font-medium text-lg max-w-sm">Find your time, claim your mat, and sync with the community.</p>
+        </div>
+    </header>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-8 reveal">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button onclick="setHub('gulshan')" id="hub-gulshan" class="hub-btn active p-6 bg-white rounded-3xl shadow-bento text-left group">
+                <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-60">Primary Hub</p>
+                <h3 class="text-2xl font-black">Gulshan 2</h3>
+            </button>
+            <button onclick="setHub('dhanmondi')" id="hub-dhanmondi" class="hub-btn p-6 bg-white rounded-3xl shadow-bento text-left group">
+                <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-60">Legacy Hub</p>
+                <h3 class="text-2xl font-black">Dhanmondi 27</h3>
+            </button>
+            <button onclick="setHub('uttara')" id="hub-uttara" class="hub-btn p-6 bg-white rounded-3xl shadow-bento text-left group">
+                <p class="text-[10px] font-black uppercase tracking-[0.2em] mb-1 opacity-60">Family Hub</p>
+                <h3 class="text-2xl font-black">Uttara Sec 11</h3>
+            </button>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-12 reveal sticky top-0 z-40 bg-[#F1FAEE]/95 backdrop-blur-sm py-4 border-b border-gray-200">
+        <div class="flex justify-between md:justify-center gap-8 md:gap-16 overflow-x-auto no-scrollbar font-bold text-lg text-shokti-navy/40">
+            <button onclick="setDay('Sunday')" id="day-Sunday" class="day-tab pb-2">Sun</button>
+            <button onclick="setDay('Monday')" id="day-Monday" class="day-tab pb-2">Mon</button>
+            <button onclick="setDay('Tuesday')" id="day-Tuesday" class="day-tab pb-2">Tue</button>
+            <button onclick="setDay('Wednesday')" id="day-Wednesday" class="day-tab pb-2">Wed</button>
+            <button onclick="setDay('Thursday')" id="day-Thursday" class="day-tab pb-2">Thu</button>
+            <button onclick="setDay('Friday')" id="day-Friday" class="day-tab pb-2">Fri</button>
+            <button onclick="setDay('Saturday')" id="day-Saturday" class="day-tab pb-2">Sat</button>
+        </div>
+    </section>
+
+    <main class="max-w-[1000px] mx-auto px-6 pb-24">
+        <div class="mb-10 flex flex-col md:flex-row justify-between items-center gap-6">
+            <h2 class="text-3xl font-black text-shokti-navy">Timetable for <span id="display-day" class="text-shokti-red">Today</span></h2>
+            <div class="flex flex-wrap gap-4 text-[10px] font-black uppercase tracking-widest text-shokti-navy/60">
+                <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-shokti-blue"></div> Mind</span>
+                <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-shokti-navy"></div> Strength</span>
+                <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-shokti-red"></div> Cardio</span>
+                <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-shokti-green"></div> Senior</span>
+            </div>
+        </div>
+
+        <div id="ledger-container" class="space-y-4 min-h-[400px]">
+            </div>
+    </main>
+
+    <section class="max-w-[1400px] mx-auto px-6 grid md:grid-cols-2 gap-6 mb-24 reveal">
+        <div class="bento-card bg-shokti-navy text-white p-10 rounded-[3rem] shadow-bento relative overflow-hidden flex flex-col justify-center">
+            <i class="fa-solid fa-moon text-8xl absolute -right-6 -bottom-6 text-white/5"></i>
+            <h3 class="text-3xl font-black mb-4">Jumu'ah Observance</h3>
+            <p class="text-white/70 font-medium leading-relaxed">
+                In honoring Dhaka’s spiritual rhythm, all Shokti sanctuaries pause operations every Friday from <strong>12:30 PM to 2:00 PM</strong> for Jumu'ah prayers. We reopen immediately after for afternoon flow.
+            </p>
+        </div>
+        <div class="bento-card bg-white p-10 rounded-[3rem] shadow-bento border border-gray-100 flex flex-col justify-center relative overflow-hidden group">
+            <i class="fa-solid fa-venus text-8xl absolute -right-6 -bottom-6 text-shokti-red/5"></i>
+            <h3 class="text-3xl font-black text-shokti-navy mb-4">Women's Sanctuary</h3>
+            <p class="text-shokti-blue font-medium leading-relaxed mb-6">
+                Look for the <span class="bg-pink-100 text-pink-600 px-2 py-0.5 rounded text-[10px] font-black uppercase">Ladies Only</span> badge. These hours are strictly private, managed exclusively by our female coaching vanguard.
+            </p>
+            <a href="#reserve" class="text-shokti-red font-black hover:translate-x-2 transition-transform inline-flex items-center gap-2">Request ladies-only timings <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section id="reserve" class="max-w-[1000px] mx-auto px-6 mb-32 reveal">
+        <div class="bg-white p-10 md:p-20 rounded-[4rem] shadow-bento border border-gray-100 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-shokti-navy mb-4">Claim Your Slot.</h2>
+            <p class="text-shokti-blue font-medium mb-12">Session caps ensure quality. Tell us when you're arriving.</p>
+            
+            <form id="schedule-form" class="grid md:grid-cols-2 gap-6 text-left">
+                <input type="text" required class="shokti-input" placeholder="Your Name">
+                <input type="tel" required class="shokti-input" placeholder="Phone Number">
+                <div class="md:col-span-2">
+                    <select required class="shokti-input text-gray-500 cursor-pointer">
+                        <option value="" disabled selected>Select Movement & Time</option>
+                        <option>Morning Yoga (7:00 AM)</option>
+                        <option>Iron Foundation (11:00 AM)</option>
+                        <option>Zumba Party (5:00 PM)</option>
+                        <option>Metabolic Burn (7:30 PM)</option>
+                    </select>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-shokti-red text-white font-black text-xl py-5 rounded-[1.5rem] hover:bg-red-700 transition-colors shadow-lg mt-4">
+                    Send Reservation
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-shokti-navy text-white pt-24 pb-32 md:pb-16 rounded-t-[3rem] mt-10">
+        <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-sm">
+            <div>
+                <div class="flex items-center gap-3 mb-6"><div class="w-8 h-8 bg-shokti-red rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-bolt"></i></div><span class="font-black text-xl tracking-tight uppercase">SHOKTI.</span></div>
+                <p class="text-white/60">Dhaka's leading kinetic wellness network.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-shokti-green uppercase">Movement</h4>
+                <ul class="space-y-2 text-white/70"><li>Yoga & Mind</li><li>Strength Grid</li><li>Cardio Burn</li><li>Senior Care</li></ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-shokti-green uppercase">Access</h4>
+                <ul class="space-y-2 text-white/70"><li>Memberships</li><li>Privacy Wing</li><li>Timetable</li><li>Contact</li></ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-shokti-green uppercase">Pulse</h4>
+                <p class="text-white/70">hello@shokti.bd<br>+880 1700 000 000</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-shokti-green p-4 rounded-xl shadow-bento transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-check text-shokti-green text-2xl"></i>
+        <div>
+            <p class="font-bold text-shokti-navy">Reservation Sent!</p>
+            <p class="text-xs font-medium text-shokti-blue">Check your phone for confirmation.</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. DATA ENGINE
+        const timetable = [
+            // GULSHAN
+            { hub: 'gulshan', day: 'Monday', time: '07:00 AM', title: 'Corporate Yoga', mentor: 'Nadia Islam', cat: 'mind', ladies: false },
+            { hub: 'gulshan', day: 'Monday', time: '11:00 AM', title: 'Iron Foundation', mentor: 'Fahim Rahman', cat: 'strength', ladies: false },
+            { hub: 'gulshan', day: 'Monday', time: '06:30 PM', title: 'Metabolic Grid', mentor: 'Rafiq Hasan', cat: 'cardio', ladies: false },
+            { hub: 'gulshan', day: 'Tuesday', time: '08:00 AM', title: 'Senior Mobility', mentor: 'Dr. Anisur M.', cat: 'senior', ladies: false },
+            { hub: 'gulshan', day: 'Tuesday', time: '05:30 PM', title: 'Zumba Fusion', mentor: 'Salma Begum', cat: 'cardio', ladies: true },
+            { hub: 'gulshan', day: 'Friday', time: '09:00 AM', title: 'Weekend Reset Yoga', mentor: 'Nadia Islam', cat: 'mind', ladies: false },
+            { hub: 'gulshan', day: 'Friday', time: '04:00 PM', title: 'Strength Blitz', mentor: 'Fahim Rahman', cat: 'strength', ladies: false },
+
+            // DHANMONDI
+            { hub: 'dhanmondi', day: 'Monday', time: '06:00 PM', title: 'Power Zumba', mentor: 'Salma Begum', cat: 'cardio', ladies: true },
+            { hub: 'dhanmondi', day: 'Wednesday', time: '07:30 AM', title: 'Yoga Flow', mentor: 'Nadia Islam', cat: 'mind', ladies: false },
+            { hub: 'dhanmondi', day: 'Friday', time: '10:00 AM', title: 'Functional Strength', mentor: 'Fahim Rahman', cat: 'strength', ladies: false },
+            
+            // UTTARA
+            { hub: 'uttara', day: 'Sunday', time: '08:00 AM', title: 'Senior Mobility', mentor: 'Dr. Anisur M.', cat: 'senior', ladies: false },
+            { hub: 'uttara', day: 'Friday', time: '05:00 PM', title: 'Zumba Party', mentor: 'Salma Begum', cat: 'cardio', ladies: true }
+        ];
+
+        let activeHub = 'gulshan';
+        let activeDay = 'Friday'; // Will be set to local today in Init
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function setHub(hub) {
+            activeHub = hub;
+            document.querySelectorAll('.hub-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`hub-${hub}`).classList.add('active');
+            renderLedger();
+        }
+
+        function setDay(day) {
+            activeDay = day;
+            document.querySelectorAll('.day-tab').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`day-${day}`).classList.add('active');
+            document.getElementById('display-day').innerText = day;
+            renderLedger();
+        }
+
+        function renderLedger() {
+            const container = document.getElementById('ledger-container');
+            container.innerHTML = "";
+
+            const filtered = timetable.filter(item => item.hub === activeHub && item.day === activeDay);
+
+            if(filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white p-12 rounded-[2.5rem] border border-gray-100 text-center shadow-bento">
+                        <i class="fa-regular fa-calendar-xmark text-4xl text-shokti-blue/20 mb-4"></i>
+                        <p class="font-bold text-shokti-blue">The grid is silent today. <br>Try another hub or check another day.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((item, index) => {
+                const ladiesBadge = item.ladies ? `<span class="bg-pink-100 text-pink-600 px-2 py-0.5 rounded text-[9px] font-black uppercase ml-3">Ladies Only</span>` : '';
+                const catColor = item.cat === 'mind' ? 'shokti-blue' : (item.cat === 'strength' ? 'shokti-navy' : (item.cat === 'cardio' ? 'shokti-red' : 'shokti-green'));
+
+                const row = `
+                    <div class="ledger-row bg-white p-6 rounded-3xl shadow-bento border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6 hover:border-shokti-red transition-all group" style="animation-delay: ${index * 0.1}s">
+                        <div class="flex items-center gap-6 w-full md:w-auto">
+                            <div class="w-20 text-center shrink-0">
+                                <p class="text-2xl font-black text-shokti-navy leading-none">${item.time.split(' ')[0]}</p>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-shokti-blue">${item.time.split(' ')[1]}</p>
+                            </div>
+                            <div class="h-12 w-1 bg-gray-100 rounded-full hidden md:block"></div>
+                            <div>
+                                <div class="flex items-center mb-1">
+                                    <h4 class="text-xl font-black text-shokti-navy">${item.title}</h4>
+                                    ${ladiesBadge}
+                                </div>
+                                <div class="flex items-center gap-3 text-xs font-bold text-shokti-blue">
+                                    <span class="flex items-center gap-1"><i class="fa-regular fa-user"></i> ${item.mentor}</span>
+                                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                                    <span class="flex items-center gap-1 uppercase tracking-widest text-${catColor}"><i class="fa-solid fa-bolt-lightning"></i> ${item.cat}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#reserve" class="w-full md:w-auto bg-shokti-pearl text-shokti-navy px-8 py-3 rounded-xl font-bold hover:bg-shokti-red hover:text-white transition-all text-center">Book Spot</a>
+                    </div>
+                `;
+                container.innerHTML += row;
+            });
+        }
+
+        // Initialize: Detect Day & Hub
+        document.addEventListener('DOMContentLoaded', () => {
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const today = days[new Date().getDay()];
+            setDay(today);
+            setHub('gulshan');
+
+            // Center mobile day tab
+            const activeTab = document.getElementById(`day-${today}`);
+            activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+
+        // Form Submit
+        document.getElementById('schedule-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = "SENDING...";
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Send Reservation";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 3000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workouts | SHOKTI Kinetic Grid</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Outfit"', 'sans-serif'] },
+                    colors: {
+                        shokti: {
+                            red: '#E63946', green: '#2A9D8F', navy: '#1D3557',
+                            blue: '#457B9D', pearl: '#F1FAEE', card: '#FFFFFF',
+                        }
+                    },
+                    boxShadow: { 'bento': '0 10px 30px -10px rgba(29, 53, 87, 0.1)', 'dock': '0 20px 40px -5px rgba(29, 53, 87, 0.2)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F1FAEE; color: #1D3557; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #457B9D; border-radius: 4px; }
+
+        .bento-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .bento-card.hide { opacity: 0; transform: scale(0.9); position: absolute; pointer-events: none; }
+        
+        .filter-btn { transition: all 0.3s ease; }
+        .filter-btn.active { background-color: #1D3557; color: white; transform: scale(1.05); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Modal Blur */
+        #class-modal { backdrop-filter: blur(8px); transition: all 0.3s ease; opacity: 0; pointer-events: none; }
+        #class-modal.active { opacity: 1; pointer-events: all; }
+
+        .shokti-input {
+            width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid #E5E7EB;
+            outline: none; transition: all 0.3s;
+        }
+        .shokti-input:focus { border-color: #2A9D8F; box-shadow: 0 0 0 4px rgba(42, 157, 143, 0.1); }
+    </style>
+</head>
+<body class="selection:bg-shokti-red selection:text-white pb-32 md:pb-0">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/80 backdrop-blur-xl border border-white/40 shadow-dock rounded-[2rem] z-50 px-2 py-2 flex items-center gap-1 md:gap-2 w-[95%] md:w-auto overflow-x-auto no-scrollbar">
+        <a href="index.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm transition-all hover:text-shokti-red shrink-0">
+            <i class="fa-solid fa-bolt"></i> <span class="hidden md:inline">Dashboard</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm transition-all hover:text-shokti-red shrink-0">
+            <i class="fa-solid fa-users"></i> <span class="hidden md:inline">Our Story</span>
+        </a>
+        <a href="classes.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-red text-white rounded-full font-bold text-sm transition-transform hover:scale-105 shrink-0">
+            <i class="fa-solid fa-dumbbell"></i> <span class="hidden md:inline">Workouts</span>
+        </a>
+        <a href="trainers.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm transition-all hover:text-shokti-red shrink-0">
+            <i class="fa-solid fa-hand-fist"></i> <span class="hidden md:inline">Coaches</span>
+        </a>
+        <a href="schedule.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm transition-all hover:text-shokti-red shrink-0">
+            <i class="fa-regular fa-calendar"></i> <span class="hidden md:inline">Timetable</span>
+        </a>
+        <a href="pricing.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm transition-all hover:text-shokti-red shrink-0">
+            <i class="fa-solid fa-tag"></i> <span class="hidden md:inline">Memberships</span>
+        </a>
+        <a href="calculators.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm transition-all hover:text-shokti-red shrink-0">
+            <i class="fa-solid fa-heart-pulse"></i> <span class="hidden md:inline">Health Hub</span>
+        </a>
+        <a href="contact.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-navy text-white rounded-full font-bold text-sm transition-transform hover:scale-105 shrink-0">
+            <i class="fa-solid fa-location-dot"></i> <span class="hidden md:inline">Locations</span>
+        </a>
+    </nav>
+
+    <header class="pt-12 pb-8 px-6 max-w-[1400px] mx-auto reveal">
+        <div class="border-b-2 border-shokti-navy/10 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <span class="bg-white text-shokti-green text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4 inline-block shadow-sm border border-gray-100">Movement Catalog</span>
+                <h1 class="text-5xl md:text-7xl font-black text-shokti-navy tracking-tight leading-none mb-2">
+                    Choose your <br><span class="text-shokti-red">energy.</span>
+                </h1>
+            </div>
+            <p class="text-shokti-blue font-medium text-lg max-w-sm">From clinical rehab to high-intensity rhythm, we have a bento for every body.</p>
+        </div>
+    </header>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-12 reveal">
+        <div class="bg-white p-3 rounded-[2rem] shadow-bento border border-gray-100 flex flex-wrap gap-2">
+            <button onclick="filterClasses('all')" class="filter-btn active flex-1 md:flex-none px-6 py-3 rounded-2xl font-bold text-sm">All Classes</button>
+            <button onclick="filterClasses('stress')" class="filter-btn flex-1 md:flex-none px-6 py-3 rounded-2xl font-bold text-sm bg-shokti-pearl text-shokti-navy hover:bg-shokti-blue hover:text-white">De-stress</button>
+            <button onclick="filterClasses('strength')" class="filter-btn flex-1 md:flex-none px-6 py-3 rounded-2xl font-bold text-sm bg-shokti-pearl text-shokti-navy hover:bg-shokti-blue hover:text-white">Get Strong</button>
+            <button onclick="filterClasses('heart')" class="filter-btn flex-1 md:flex-none px-6 py-3 rounded-2xl font-bold text-sm bg-shokti-pearl text-shokti-navy hover:bg-shokti-blue hover:text-white">Heart Health</button>
+            <button onclick="filterClasses('senior')" class="filter-btn flex-1 md:flex-none px-6 py-3 rounded-2xl font-bold text-sm bg-shokti-pearl text-shokti-navy hover:bg-shokti-blue hover:text-white">Senior Mobility</button>
+            <button onclick="filterClasses('ladies')" class="filter-btn flex-1 md:flex-none px-6 py-3 rounded-2xl font-bold text-sm bg-pink-50 text-pink-600 hover:bg-pink-600 hover:text-white">Ladies Only</button>
+        </div>
+    </section>
+
+    <main class="max-w-[1400px] mx-auto px-6 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="class-grid">
+            
+            <div class="bento-card bg-white rounded-[2.5rem] p-4 shadow-bento border border-gray-100 group cursor-pointer" data-cat="stress" onclick="openClass('Corporate Yoga', 'Focus on spinal decompression and mental clarity after a long Dhaka workday.', 'Low', '45m', 'Zen')">
+                <div class="h-64 rounded-[2rem] overflow-hidden relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase text-shokti-blue">Mind & Body</div>
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Corporate Yoga</h3>
+                    <p class="text-shokti-blue text-sm font-medium mb-6 line-clamp-2">Fix your posture and tech-neck tension in our most peaceful studio environment.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <span class="text-xs font-bold text-shokti-navy/40 uppercase tracking-widest"><i class="fa-regular fa-clock mr-1"></i> 45 Mins</span>
+                        <span class="text-shokti-red font-bold text-sm group-hover:translate-x-1 transition-transform">Details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-[2.5rem] p-4 shadow-bento border border-gray-100 group cursor-pointer" data-cat="strength" onclick="openClass('Iron Foundation', 'Master the mechanics of lifting weights safely to build structural strength.', 'Medium', '60m', 'Focus')">
+                <div class="h-64 rounded-[2rem] overflow-hidden relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute top-4 right-4 bg-shokti-navy text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">Strength</div>
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Iron Foundation</h3>
+                    <p class="text-shokti-blue text-sm font-medium mb-6 line-clamp-2">Learn to deadlift, squat, and press with flawless technique. No egos allowed.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <span class="text-xs font-bold text-shokti-navy/40 uppercase tracking-widest"><i class="fa-regular fa-clock mr-1"></i> 60 Mins</span>
+                        <span class="text-shokti-red font-bold text-sm group-hover:translate-x-1 transition-transform">Details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-[2.5rem] p-4 shadow-bento border border-gray-100 group cursor-pointer" data-cat="senior" onclick="openClass('Senior Mobility', 'Gentle joint lubrication and balance training for members aged 55+.', 'Very Low', '40m', 'Care')">
+                <div class="h-64 rounded-[2rem] overflow-hidden relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1552674605-171ff77f80db?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute top-4 right-4 bg-shokti-green text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">Clinical</div>
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Senior Mobility</h3>
+                    <p class="text-shokti-blue text-sm font-medium mb-6 line-clamp-2">Physio-led sessions to help our elders maintain independence and reduce joint pain.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <span class="text-xs font-bold text-shokti-navy/40 uppercase tracking-widest"><i class="fa-regular fa-clock mr-1"></i> 40 Mins</span>
+                        <span class="text-shokti-red font-bold text-sm group-hover:translate-x-1 transition-transform">Details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-[2.5rem] p-4 shadow-bento border border-gray-100 group cursor-pointer" data-cat="ladies heart" onclick="openClass('Ladies Zumba Party', 'High-energy dance cardio in a strictly private, women-only sanctuary.', 'High', '45m', 'Energy')">
+                <div class="h-64 rounded-[2rem] overflow-hidden relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute top-4 right-4 bg-pink-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">Ladies Only</div>
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Zumba Party</h3>
+                    <p class="text-shokti-blue text-sm font-medium mb-6 line-clamp-2">Dance your heart out in a secure, fun environment managed entirely by female staff.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <span class="text-xs font-bold text-shokti-navy/40 uppercase tracking-widest"><i class="fa-regular fa-clock mr-1"></i> 45 Mins</span>
+                        <span class="text-shokti-red font-bold text-sm group-hover:translate-x-1 transition-transform">Details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-[2.5rem] p-4 shadow-bento border border-gray-100 group cursor-pointer" data-cat="stress senior" onclick="openClass('Post-Injury Flow', 'Slow, intentional movements to restore range of motion safely.', 'Low', '50m', 'Recovery')">
+                <div class="h-64 rounded-[2rem] overflow-hidden relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute top-4 right-4 bg-shokti-blue text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">Recovery</div>
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Restoration Flow</h3>
+                    <p class="text-shokti-blue text-sm font-medium mb-6 line-clamp-2">The ultimate reset for chronic pain sufferers and those returning to fitness after a break.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <span class="text-xs font-bold text-shokti-navy/40 uppercase tracking-widest"><i class="fa-regular fa-clock mr-1"></i> 50 Mins</span>
+                        <span class="text-shokti-red font-bold text-sm group-hover:translate-x-1 transition-transform">Details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-card bg-white rounded-[2.5rem] p-4 shadow-bento border border-gray-100 group cursor-pointer" data-cat="heart strength" onclick="openClass('Metabolic Grid', 'HIIT-style circuits designed to keep your heart rate up and burn calories.', 'High', '45m', 'Hustle')">
+                <div class="h-64 rounded-[2rem] overflow-hidden relative mb-6">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute top-4 right-4 bg-shokti-red text-white px-3 py-1 rounded-full text-[10px] font-black uppercase">HIIT</div>
+                </div>
+                <div class="px-4 pb-4">
+                    <h3 class="text-2xl font-black text-shokti-navy mb-2">Metabolic Grid</h3>
+                    <p class="text-shokti-blue text-sm font-medium mb-6 line-clamp-2">High-intensity interval training for those looking to push their limits in 45 mins.</p>
+                    <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                        <span class="text-xs font-bold text-shokti-navy/40 uppercase tracking-widest"><i class="fa-regular fa-clock mr-1"></i> 45 Mins</span>
+                        <span class="text-shokti-red font-bold text-sm group-hover:translate-x-1 transition-transform">Details &rarr;</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="class-modal" class="fixed inset-0 z-[100] bg-shokti-navy/60 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-[3rem] shadow-dock overflow-hidden relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 w-12 h-12 bg-shokti-pearl text-shokti-navy rounded-full flex items-center justify-center text-xl hover:bg-shokti-red hover:text-white transition-colors z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="p-8 md:p-12">
+                <h2 class="text-4xl font-black text-shokti-navy mb-4" id="m-title">Class Name</h2>
+                <p class="text-shokti-blue text-lg font-medium mb-8 leading-relaxed" id="m-desc">Description</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-shokti-pearl p-4 rounded-2xl border border-gray-100">
+                        <p class="text-[10px] font-bold text-shokti-blue uppercase mb-1">Intensity</p>
+                        <p class="font-extrabold text-shokti-navy" id="m-intensity">Level</p>
+                    </div>
+                    <div class="bg-shokti-pearl p-4 rounded-2xl border border-gray-100">
+                        <p class="text-[10px] font-bold text-shokti-blue uppercase mb-1">Duration</p>
+                        <p class="font-extrabold text-shokti-navy" id="m-duration">Duration</p>
+                    </div>
+                    <div class="bg-shokti-pearl p-4 rounded-2xl border border-gray-100">
+                        <p class="text-[10px] font-bold text-shokti-blue uppercase mb-1">Vibe</p>
+                        <p class="font-extrabold text-shokti-red" id="m-vibe">Vibe</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <a href="schedule.html" class="flex-1 bg-shokti-navy text-white text-center font-bold py-4 rounded-2xl hover:bg-shokti-blue transition-colors">View Schedule</a>
+                    <a href="#book" onclick="closeModal()" class="flex-1 bg-shokti-red text-white text-center font-bold py-4 rounded-2xl hover:bg-red-700 transition-colors">Request a Spot</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="max-w-[1400px] mx-auto px-6 grid lg:grid-cols-2 gap-6 mb-24 reveal">
+        <div class="bento-card bg-white p-10 rounded-[3rem] shadow-bento border border-gray-100 flex flex-col justify-center relative overflow-hidden">
+            <i class="fa-solid fa-person-cane text-8xl absolute -right-4 -bottom-4 text-shokti-green/5"></i>
+            <h3 class="text-3xl font-black text-shokti-navy mb-4">Generational Care.</h3>
+            <p class="text-shokti-blue font-medium leading-relaxed mb-8">
+                Dhaka's gyms often forget our elders. At Shokti, we prioritize them. Our Senior Mobility wing is led by clinical physiotherapists to ensure every movement is safe, joint-friendly, and empowering.
+            </p>
+            <button onclick="filterClasses('senior')" class="w-max bg-shokti-green text-white font-bold px-8 py-3 rounded-xl hover:shadow-lg transition-all">Filter Senior Classes</button>
+        </div>
+        <div class="bento-card bg-shokti-navy p-10 rounded-[3rem] shadow-bento text-white flex flex-col justify-center relative overflow-hidden">
+            <i class="fa-solid fa-shield-heart text-8xl absolute -right-4 -bottom-4 text-white/5"></i>
+            <h3 class="text-3xl font-black mb-4">The Stealth Sanctuary.</h3>
+            <p class="text-white/70 font-medium leading-relaxed mb-8">
+                Absolute privacy for our female members. Select hours are strictly reserved for women, managed exclusively by our female coaching vanguard. Train without hesitation.
+            </p>
+            <button onclick="filterClasses('ladies')" class="w-max bg-white text-shokti-navy font-bold px-8 py-3 rounded-xl hover:bg-shokti-pearl transition-all">Show Ladies-Only Hours</button>
+        </div>
+    </section>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-24 reveal">
+        <div class="bento-card bg-[#EAF4F4] p-8 md:p-16 rounded-[3.5rem] shadow-bento border border-white flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-shokti-green text-3xl mb-6 shadow-sm">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-shokti-navy mb-6 leading-tight">Eat deshi, <br>stay kinetic.</h2>
+                <p class="text-shokti-blue font-medium text-lg leading-relaxed mb-6">
+                    Don't let global diet trends lie to you. You can build a world-class physique while eating white rice (Bhaat) and Fish (Maach). 
+                </p>
+                <div class="bg-white/50 backdrop-blur p-6 rounded-2xl border border-white/50">
+                    <p class="text-sm font-bold text-shokti-navy mb-2">The Kinetic Plate Rule:</p>
+                    <p class="text-sm text-shokti-blue">"Fill 50% with Shobji (veg), 25% with Protein, and 25% with Rice. Fuel your workout with what your ancestors ate."</p>
+                </div>
+            </div>
+            <div class="md:w-1/2 h-[400px] rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="max-w-[1000px] mx-auto px-6 mb-32 reveal">
+        <div class="bg-white p-10 md:p-16 rounded-[3.5rem] shadow-bento border border-gray-100 text-center">
+            <h2 class="text-4xl font-black text-shokti-navy mb-4">Request a Spot.</h2>
+            <p class="text-shokti-blue font-medium mb-12">Spaces are capped for quality. Tell us what you want to join.</p>
+            
+            <form id="booking-form" class="grid md:grid-cols-2 gap-6 text-left">
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-widest text-shokti-navy ml-2">Your Name</label>
+                    <input type="text" required class="shokti-input" placeholder="Enter name">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-widest text-shokti-navy ml-2">Phone Node</label>
+                    <input type="tel" required class="shokti-input" placeholder="01X...">
+                </div>
+                <div class="md:col-span-2 space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-widest text-shokti-navy ml-2">Desired Workout</label>
+                    <select required class="shokti-input text-gray-500 cursor-pointer">
+                        <option value="" disabled selected>Select a movement...</option>
+                        <option>Corporate Yoga</option>
+                        <option>Iron Foundation</option>
+                        <option>Senior Mobility</option>
+                        <option>Zumba Party (Ladies)</option>
+                        <option>Metabolic Grid</option>
+                    </select>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-shokti-red text-white font-black text-xl py-5 rounded-[1.5rem] hover:bg-red-700 transition-colors shadow-lg mt-4">
+                    Send Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-shokti-navy text-white pt-24 pb-32 md:pb-16 rounded-t-[3rem] mt-10">
+        <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-shokti-red rounded-xl flex items-center justify-center text-white text-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <span class="font-black text-3xl tracking-tight uppercase">SHOKTI.</span>
+                </div>
+                <p class="text-white/70 font-medium leading-relaxed mb-8">The Kinetic Grid. Dhaka's premier culturally conscious wellness network.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl hover:bg-shokti-red"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl hover:bg-shokti-red"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6 text-shokti-green">Classes</h4>
+                <ul class="space-y-4 font-medium text-white/80">
+                    <li><a href="classes.html" class="text-white">All Movements</a></li>
+                    <li><a href="schedule.html" class="hover:text-white transition-colors">Timetable</a></li>
+                    <li><a href="trainers.html" class="hover:text-white transition-colors">Coaches</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6 text-shokti-green">Tools</h4>
+                <ul class="space-y-4 font-medium text-white/80">
+                    <li><a href="calculators.html" class="hover:text-white transition-colors">Health Hub</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition-colors">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-6 text-shokti-green">Connect</h4>
+                <p class="text-white/80 font-medium mb-4">Level 4, Gulshan 2, Dhaka<br>+880 1700 000 000</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-shokti-green p-4 rounded-xl shadow-bento transform translate-x-[150%] transition-transform duration-500 z-[100] flex items-center gap-4">
+        <i class="fa-solid fa-check text-shokti-green text-2xl"></i>
+        <div>
+            <p class="font-bold text-shokti-navy">Request Received!</p>
+            <p class="text-xs font-medium text-shokti-blue">We'll call you to confirm.</p>
+        </div>
+    </div>
+
+    <script>
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        function filterClasses(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.bento-card[data-cat]');
+            cards.forEach(card => {
+                const cats = card.getAttribute('data-cat');
+                if (category === 'all' || cats.includes(category)) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+        }
+
+        const modal = document.getElementById('class-modal');
+        function openClass(title, desc, intensity, duration, vibe) {
+            document.getElementById('m-title').innerText = title;
+            document.getElementById('m-desc').innerText = desc;
+            document.getElementById('m-intensity').innerText = intensity;
+            document.getElementById('m-duration').innerText = duration;
+            document.getElementById('m-vibe').innerText = vibe;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sending...';
+            setTimeout(() => {
+                this.reset();
+                btn.innerHTML = 'Send Request';
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

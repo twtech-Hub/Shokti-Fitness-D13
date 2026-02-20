@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Hub | SHOKTI Kinetic Grid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Outfit"', 'sans-serif'] },
+                    colors: {
+                        shokti: {
+                            red: '#E63946', green: '#2A9D8F', navy: '#1D3557',
+                            blue: '#457B9D', pearl: '#F1FAEE', card: '#FFFFFF',
+                        }
+                    },
+                    boxShadow: { 'bento': '0 10px 30px -10px rgba(29, 53, 87, 0.1)', 'dock': '0 20px 40px -5px rgba(29, 53, 87, 0.2)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #F1FAEE; color: #1D3557; overflow-x: hidden; }
+        .bento-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Tool Toggling */
+        .tool-btn { transition: all 0.3s ease; }
+        .tool-btn.active { background-color: #1D3557; color: white; transform: scale(1.05); }
+        
+        .tool-panel { display: none; opacity: 0; transform: translateY(10px); }
+        .tool-panel.active { display: block; opacity: 1; transform: translateY(0); animation: slideIn 0.5s ease forwards; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .shokti-input { width: 100%; padding: 1rem; border-radius: 1rem; border: 2px solid #E5E7EB; outline: none; transition: 0.3s; font-weight: 600; }
+        .shokti-input:focus { border-color: #2A9D8F; background: white; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="selection:bg-shokti-red selection:text-white pb-32 md:pb-0">
+
+    <nav class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white/80 backdrop-blur-xl border border-white/40 shadow-dock rounded-[2rem] z-50 px-2 py-2 flex items-center gap-1 md:gap-2 w-[95%] md:w-auto overflow-x-auto no-scrollbar">
+        <a href="index.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-bolt"></i> <span class="hidden md:inline">Dashboard</span>
+        </a>
+        <a href="about.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-users"></i> <span class="hidden md:inline">Our Story</span>
+        </a>
+        <a href="classes.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-dumbbell"></i> <span class="hidden md:inline">Workouts</span>
+        </a>
+        <a href="trainers.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-hand-fist"></i> <span class="hidden md:inline">Coaches</span>
+        </a>
+        <a href="schedule.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-regular fa-calendar"></i> <span class="hidden md:inline">Timetable</span>
+        </a>
+        <a href="pricing.html" class="flex items-center gap-2 px-4 py-3 text-shokti-navy hover:bg-shokti-pearl rounded-full font-bold text-sm shrink-0">
+            <i class="fa-solid fa-tag"></i> <span class="hidden md:inline">Memberships</span>
+        </a>
+        <a href="calculators.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-red text-white rounded-full font-bold text-sm shrink-0 shadow-lg">
+            <i class="fa-solid fa-heart-pulse"></i> <span class="hidden md:inline">Health Hub</span>
+        </a>
+        <a href="contact.html" class="flex items-center gap-2 px-4 py-3 bg-shokti-navy text-white rounded-full font-bold text-sm transition-transform hover:scale-105 shrink-0">
+            <i class="fa-solid fa-location-dot"></i> <span class="hidden md:inline">Locations</span>
+        </a>
+    </nav>
+
+    <header class="pt-12 pb-8 px-6 max-w-[1400px] mx-auto reveal">
+        <div class="border-b-2 border-shokti-navy/10 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+                <span class="bg-white text-shokti-blue text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-4 inline-block shadow-sm">Body Intelligence</span>
+                <h1 class="text-5xl md:text-7xl font-black text-shokti-navy tracking-tight leading-none mb-2">
+                    The Metric <br><span class="text-shokti-green">Dashboard.</span>
+                </h1>
+            </div>
+            <p class="text-shokti-blue font-medium text-lg max-w-sm">Know your baseline. Use our simple, judgment-free tools to set your movement and nutrition goals.</p>
+        </div>
+    </header>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-12 reveal">
+        <div class="bg-white p-3 rounded-[2rem] shadow-bento border border-gray-100 flex flex-wrap gap-2">
+            <button onclick="showTool('bmi')" id="btn-bmi" class="tool-btn active flex-1 md:flex-none px-8 py-4 rounded-2xl font-bold text-sm">BMI Scanner</button>
+            <button onclick="showTool('fuel')" id="btn-fuel" class="tool-btn flex-1 md:flex-none px-8 py-4 rounded-2xl font-bold text-sm bg-shokti-pearl text-shokti-navy hover:bg-shokti-blue hover:text-white transition-all">Daily Fuel (Kcal)</button>
+            <button onclick="showTool('water')" id="btn-water" class="tool-btn flex-1 md:flex-none px-8 py-4 rounded-2xl font-bold text-sm bg-shokti-pearl text-shokti-navy hover:bg-shokti-blue hover:text-white transition-all">Hydration Meter</button>
+        </div>
+    </section>
+
+    <main class="max-w-[1400px] mx-auto px-6 pb-24">
+        
+        <div id="tool-bmi" class="tool-panel active">
+            <div class="grid lg:grid-cols-12 gap-6 reveal">
+                <div class="lg:col-span-5 bento-card bg-white rounded-[3rem] p-10 shadow-bento border border-gray-100">
+                    <div class="w-16 h-16 bg-shokti-pearl text-shokti-navy rounded-2xl flex items-center justify-center text-3xl mb-6"><i class="fa-solid fa-weight-scale"></i></div>
+                    <h2 class="text-3xl font-black mb-4">Foundation Index</h2>
+                    <p class="text-shokti-blue font-medium mb-10 leading-relaxed text-sm">Traditionally called BMI. This gives us a starting coordinate on your health map based on height and mass architecture.</p>
+                    
+                    <form id="bmi-form" class="space-y-6">
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-widest text-shokti-navy ml-2 block mb-2">Height (cm)</label>
+                            <input type="number" id="bmi-h" required class="shokti-input" placeholder="e.g. 170">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold uppercase tracking-widest text-shokti-navy ml-2 block mb-2">Weight (kg)</label>
+                            <input type="number" id="bmi-w" required class="shokti-input" placeholder="e.g. 65">
+                        </div>
+                        <button type="submit" class="w-full bg-shokti-navy text-white font-black text-lg py-5 rounded-2xl hover:bg-shokti-blue transition-all shadow-lg">Start Scan</button>
+                    </form>
+                </div>
+                
+                <div class="lg:col-span-7 bento-card bg-shokti-navy rounded-[3rem] p-10 shadow-bento text-white flex flex-col justify-center items-center text-center relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+                    <div id="bmi-idle" class="relative z-10">
+                        <i class="fa-solid fa-calculator text-6xl text-white/20 mb-4"></i>
+                        <p class="text-white/40 font-bold uppercase tracking-widest">Waiting for input...</p>
+                    </div>
+                    <div id="bmi-result" class="hidden relative z-10 w-full">
+                        <p class="text-shokti-green font-black uppercase tracking-[0.2em] mb-4">Computation Result</p>
+                        <h3 class="text-8xl md:text-[10rem] font-black leading-none mb-6" id="bmi-val">00.0</h3>
+                        <div id="bmi-status" class="inline-block px-6 py-2 rounded-xl font-black text-sm uppercase mb-8">Status</div>
+                        <p id="bmi-advice" class="text-white/70 font-medium max-w-md mx-auto leading-relaxed border-t border-white/10 pt-8 mt-4">Advice goes here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tool-fuel" class="tool-panel">
+            <div class="grid lg:grid-cols-12 gap-6 reveal">
+                <div class="lg:col-span-12 bento-card bg-white rounded-[3rem] p-10 shadow-bento border border-gray-100">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
+                        <div class="flex items-center gap-6">
+                            <div class="w-16 h-16 bg-shokti-red text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg"><i class="fa-solid fa-fire"></i></div>
+                            <h2 class="text-3xl font-black">Energy Sustainance</h2>
+                        </div>
+                        <p class="text-shokti-blue font-medium max-w-sm text-sm">Calculates your TDEE — the exact calories your body requires to keep its kinetic rhythm active daily.</p>
+                    </div>
+
+                    <form id="fuel-form" class="grid md:grid-cols-3 gap-8">
+                        <div class="space-y-4">
+                            <input type="number" id="f-age" required class="shokti-input" placeholder="Age">
+                            <select id="f-gen" class="shokti-input text-gray-500"><option value="male">Male</option><option value="female">Female</option></select>
+                        </div>
+                        <div class="space-y-4">
+                            <input type="number" id="f-h" required class="shokti-input" placeholder="Height (cm)">
+                            <input type="number" id="f-w" required class="shokti-input" placeholder="Weight (kg)">
+                        </div>
+                        <div class="space-y-4">
+                            <select id="f-act" class="shokti-input text-gray-500">
+                                <option value="1.2">Mostly Still (Desk Job)</option>
+                                <option value="1.375">Gentle Move (1-2 Days)</option>
+                                <option value="1.55">Kinetic Grid (3-5 Days)</option>
+                                <option value="1.725">High Output (Daily)</option>
+                            </select>
+                            <button type="submit" class="w-full bg-shokti-red text-white font-black text-lg py-4 rounded-xl hover:bg-red-700 transition-all shadow-lg">Compute Fuel</button>
+                        </div>
+                    </form>
+
+                    <div id="fuel-result" class="hidden mt-12 grid md:grid-cols-3 gap-6 pt-12 border-t border-gray-100">
+                        <div class="bg-shokti-pearl p-6 rounded-2xl text-center border border-gray-200">
+                            <p class="text-[10px] font-black uppercase text-shokti-blue mb-2">Equilibrium (Maintain)</p>
+                            <h4 class="text-4xl font-black text-shokti-navy" id="res-m">0</h4>
+                            <p class="text-xs font-bold text-shokti-blue mt-1">Kcal / Day</p>
+                        </div>
+                        <div class="bg-shokti-navy p-6 rounded-2xl text-center text-white shadow-xl transform md:-translate-y-4">
+                            <p class="text-[10px] font-black uppercase text-shokti-green mb-2">Refine (Weight Loss)</p>
+                            <h4 class="text-5xl font-black" id="res-l">0</h4>
+                            <p class="text-xs font-bold text-white/50 mt-1">Kcal / Day</p>
+                        </div>
+                        <div class="bg-shokti-pearl p-6 rounded-2xl text-center border border-gray-200">
+                            <p class="text-[10px] font-black uppercase text-shokti-blue mb-2">Expand (Muscle Gain)</p>
+                            <h4 class="text-4xl font-black text-shokti-navy" id="res-g">0</h4>
+                            <p class="text-xs font-bold text-shokti-blue mt-1">Kcal / Day</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tool-water" class="tool-panel">
+            <div class="grid lg:grid-cols-12 gap-6 reveal">
+                <div class="lg:col-span-6 bento-card bg-shokti-blue text-white rounded-[3rem] p-10 shadow-bento relative overflow-hidden flex flex-col justify-center">
+                    <i class="fa-solid fa-droplet text-[15rem] absolute -right-10 -bottom-10 text-white/5"></i>
+                    <div class="relative z-10">
+                        <h2 class="text-4xl font-black mb-4">Hydration Flow.</h2>
+                        <p class="text-white/80 font-medium mb-10 leading-relaxed">Dhaka's climate requires constant cellular hydration. We calculate your baseline water requirement based on mass and daily movement duration.</p>
+                        <form id="water-form" class="space-y-4">
+                            <input type="number" id="w-mass" required class="shokti-input bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white focus:text-shokti-navy" placeholder="Your Weight (kg)">
+                            <input type="number" id="w-ex" required class="shokti-input bg-white/10 border-white/20 text-white placeholder-white/50 focus:bg-white focus:text-shokti-navy" placeholder="Exercise Duration (mins)">
+                            <button type="submit" class="w-full bg-white text-shokti-blue font-black text-lg py-5 rounded-2xl hover:bg-shokti-pearl transition-all shadow-lg">Check Flow</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-6 bento-card bg-white rounded-[3rem] p-10 shadow-bento border border-gray-100 flex flex-col justify-center items-center text-center">
+                    <div id="water-idle">
+                        <div class="w-20 h-20 bg-shokti-pearl text-shokti-blue rounded-full flex items-center justify-center text-3xl animate-bounce mb-6"><i class="fa-solid fa-bottle-water"></i></div>
+                        <p class="font-bold text-shokti-navy/30 uppercase tracking-widest">Awaiting Intake Data...</p>
+                    </div>
+                    <div id="water-result" class="hidden">
+                        <p class="text-xs font-black uppercase text-shokti-blue tracking-[0.2em] mb-4">Daily Goal</p>
+                        <h3 class="text-8xl md:text-[8rem] font-black text-shokti-navy leading-none" id="water-val">0.0<span class="text-2xl text-shokti-blue/40 ml-2">L</span></h3>
+                        <p class="text-xl font-bold text-shokti-blue mt-4">or about <span id="water-glass" class="text-shokti-red">0</span> glasses</p>
+                        <p class="text-xs font-medium text-shokti-navy/50 mt-8 border-t border-gray-100 pt-6">Drink one glass every hour to maintain cellular efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="max-w-[1400px] mx-auto px-6 mb-24 reveal">
+        <div class="bento-card bg-[#EAF4F4] p-10 md:p-20 rounded-[4rem] shadow-bento border border-white flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2">
+                <div class="bg-white w-14 h-14 rounded-2xl flex items-center justify-center text-shokti-green text-2xl shadow-sm mb-6"><i class="fa-solid fa-bowl-rice"></i></div>
+                <h2 class="text-4xl md:text-5xl font-black text-shokti-navy mb-6">The Deshi Plate.</h2>
+                <p class="text-shokti-blue font-medium text-lg leading-relaxed mb-10">
+                    A major myth in Bangladesh is that to be fit, you must abandon "Bhaat" (Rice). We reject this. Rice is fuel. The secret is the <strong>Kinetic Ratio.</strong>
+                </p>
+                <div class="space-y-6">
+                    <div class="flex gap-6 items-start">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-black text-shokti-navy shadow-sm shrink-0">1</div>
+                        <p class="text-shokti-navy font-bold">50% Shobji & Bhortha: <span class="text-shokti-blue font-medium">Fill half your plate with fiber to control insulin spikes.</span></p>
+                    </div>
+                    <div class="flex gap-6 items-start border-t border-white/50 pt-6">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-black text-shokti-navy shadow-sm shrink-0">2</div>
+                        <p class="text-shokti-navy font-bold">25% Protein: <span class="text-shokti-blue font-medium">One palm-sized portion of Maach (Fish) or Chicken.</span></p>
+                    </div>
+                    <div class="flex gap-6 items-start border-t border-white/50 pt-6">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-black text-shokti-navy shadow-sm shrink-0">3</div>
+                        <p class="text-shokti-navy font-bold">25% Starch: <span class="text-shokti-blue font-medium">Enjoy your rice. Just keep it to a quarter of the plate.</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-shokti-navy/20"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="consult" class="max-w-[1000px] mx-auto px-6 mb-32 reveal">
+        <div class="bg-white p-10 md:p-20 rounded-[4rem] shadow-bento border border-gray-100 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-shokti-navy mb-4">Request Your Blueprint.</h2>
+            <p class="text-shokti-blue font-medium mb-12">Numbers are just the start. Let a certified mentor build a tailored movement and nutrition path for you.</p>
+            
+            <form id="consult-form" class="grid md:grid-cols-2 gap-6 text-left">
+                <input type="text" required class="shokti-input" placeholder="Player Name">
+                <input type="tel" required class="shokti-input" placeholder="WhatsApp Number">
+                <div class="md:col-span-2">
+                    <select required class="shokti-input text-gray-500 cursor-pointer">
+                        <option value="" disabled selected>Select Primary Interest</option>
+                        <option>Full Metabolic Overhaul</option>
+                        <option>Senior Mobility & Rehab</option>
+                        <option>Posture & Core Recovery</option>
+                        <option>Student Strength Plan</option>
+                    </select>
+                </div>
+                <button type="submit" class="md:col-span-2 bg-shokti-green text-white font-black text-xl py-5 rounded-2xl hover:bg-teal-700 transition-all shadow-lg mt-4">
+                    Get Free Consultation
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-shokti-navy text-white pt-24 pb-32 md:pb-16 rounded-t-[3rem] mt-10">
+        <div class="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-sm">
+            <div>
+                <div class="flex items-center gap-3 mb-6"><div class="w-8 h-8 bg-shokti-red rounded-lg flex items-center justify-center text-white"><i class="fa-solid fa-bolt"></i></div><span class="font-black text-xl tracking-tight uppercase">SHOKTI.</span></div>
+                <p class="text-white/60">Dhaka's leading kinetic wellness network.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-shokti-green uppercase tracking-widest text-xs">Diagnostic</h4>
+                <ul class="space-y-3 text-white/70"><li>BMI Scanner</li><li>Daily Fuel</li><li>Water Meter</li><li>Body Analysis</li></ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-shokti-green uppercase tracking-widest text-xs">Resources</h4>
+                <ul class="space-y-3 text-white/70"><li>Our Story</li><li>Movement Grid</li><li>Mentors</li><li>Pricing</li></ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-shokti-green uppercase tracking-widest text-xs">Uplink</h4>
+                <p class="text-white/70 mb-4">+880 1700 000 000<br>hello@shokti.bd</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-xl hover:text-shokti-red"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-xl hover:text-shokti-red"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="fixed top-10 right-6 bg-white border-l-4 border-shokti-green p-4 rounded-xl shadow-dock transform translate-x-[150%] transition-transform duration-500 z-[110] flex items-center gap-4">
+        <i class="fa-solid fa-circle-check text-shokti-green text-2xl"></i>
+        <div>
+            <p class="font-bold text-shokti-navy">Consultation Booked!</p>
+            <p class="text-xs font-medium text-shokti-blue">A mentor will ping you on WhatsApp.</p>
+        </div>
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Tool Swapping Engine --- //
+        function showTool(id) {
+            document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`tool-${id}`).classList.add('active');
+            document.getElementById(`btn-${id}`).classList.add('active');
+        }
+
+        // --- BMI Logic --- //
+        document.getElementById('bmi-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const h = parseFloat(document.getElementById('bmi-h').value) / 100;
+            const w = parseFloat(document.getElementById('bmi-w').value);
+            const val = (w / (h * h)).toFixed(1);
+            
+            document.getElementById('bmi-idle').style.display = 'none';
+            document.getElementById('bmi-result').classList.remove('hidden');
+            document.getElementById('bmi-val').innerText = val;
+            
+            const status = document.getElementById('bmi-status');
+            const advice = document.getElementById('bmi-advice');
+            
+            if(val < 18.5) {
+                status.innerText = "Underweight";
+                status.className = "inline-block px-6 py-2 rounded-xl font-black text-sm uppercase mb-8 bg-blue-100 text-blue-700";
+                advice.innerText = "Your structural density is low. Focus on our 'Earth & Iron' strength sessions to build reserves safely.";
+            } else if (val < 24.9) {
+                status.innerText = "Healthy Range";
+                status.className = "inline-block px-6 py-2 rounded-xl font-black text-sm uppercase mb-8 bg-green-100 text-green-700";
+                advice.innerText = "Equilibrium found. Maintain your rhythm with a balanced mix of Yoga and Functional Strength.";
+            } else {
+                status.innerText = "Heavy Load";
+                status.className = "inline-block px-6 py-2 rounded-xl font-black text-sm uppercase mb-8 bg-red-100 text-red-700";
+                advice.innerText = "Your body is carrying extra stress. We recommend our 'Metabolic Grid' circuits to refine your composition.";
+            }
+        });
+
+        // --- Fuel (TDEE) Logic --- //
+        document.getElementById('fuel-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const g = document.getElementById('f-gen').value;
+            const a = parseInt(document.getElementById('f-age').value);
+            const h = parseFloat(document.getElementById('f-h').value);
+            const w = parseFloat(document.getElementById('f-w').value);
+            const act = parseFloat(document.getElementById('f-act').value);
+
+            let bmr = (10 * w) + (6.25 * h) - (5 * a);
+            bmr = (g === 'male') ? bmr + 5 : bmr - 161;
+            const tdee = Math.round(bmr * act);
+            
+            document.getElementById('fuel-result').classList.remove('hidden');
+            document.getElementById('res-m').innerText = tdee;
+            document.getElementById('res-l').innerText = tdee - 500;
+            document.getElementById('res-g').innerText = tdee + 300;
+        });
+
+        // --- Hydration Logic --- //
+        document.getElementById('water-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const w = parseFloat(document.getElementById('w-mass').value);
+            const ex = parseInt(document.getElementById('w-ex').value);
+            
+            const liters = ((w * 0.033) + ((ex/30) * 0.35)).toFixed(1);
+            const glasses = Math.round(liters / 0.25);
+            
+            document.getElementById('water-idle').style.display = 'none';
+            document.getElementById('water-result').classList.remove('hidden');
+            document.getElementById('water-val').innerHTML = `${liters}<span class="text-2xl text-shokti-blue/40 ml-2">L</span>`;
+            document.getElementById('water-glass').innerText = glasses;
+        });
+
+        // --- Form Submit --- //
+        document.getElementById('consult-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = "SENDING...";
+            setTimeout(() => {
+                this.reset();
+                btn.innerText = "Get Free Consultation";
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-x-[150%]');
+                setTimeout(() => toast.classList.add('translate-x-[150%]'), 4000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
